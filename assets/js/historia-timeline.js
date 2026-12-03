@@ -16,7 +16,7 @@
     'use strict';
 
     var CONFIG_URL  = 'includes/data/historia.json';
-    var CACHE_KEY   = 'agsmac:historia:v15';
+    var CACHE_KEY   = 'agsmac:historia:v19';
     var CACHE_TTL_MS = 10 * 60 * 1000;
     var MOBILE_BREAKPOINT = 980;
 
@@ -65,11 +65,12 @@
         return arr.slice().sort(function (a, b) {
             var aa = a.anio || 0, bb = b.anio || 0;
             if (aa !== bb) return order === 'desc' ? bb - aa : aa - bb;
-            return String(a.fecha || '').localeCompare(String(b.fecha || ''));
+            var fechas = String(a.fecha || '').localeCompare(String(b.fecha || ''));
+            return order === 'desc' ? -fechas : fechas;
         });
     }
 
-    function renderTimeline() {
+    function renderTimeline(initialId) {
         var container = document.getElementById('hist-timeline-container');
         if (!container) return;
 
@@ -117,9 +118,16 @@
         observeReveal(container);
         renderYearJump(ordenados);
 
-        // Selección inicial: primer hito visible
+        // En móvil, abrir solo un enlace directo; en escritorio, seleccionar el primero.
+        if (initialId) {
+            if (findHito(initialId)) {
+                selectHito(initialId, { scroll: true });
+                return;
+            }
+            console.warn('No se encontró el hito enlazado en Nuestra Historia:', initialId);
+        }
         var firstVisible = $(container).find('.hist-item:not(.is-hidden)').first();
-        if (firstVisible.length) {
+        if (isDesktop() && firstVisible.length) {
             selectHito(firstVisible.data('id'), { scroll: false });
         }
     }
@@ -222,7 +230,7 @@
         html += '<header class="hist-detail-header" style="border-top-color:' + cat.color + ';">';
         html +=   '<div class="hist-detail-year">' + escapeHtml(hito.anio || '') + '</div>';
         html +=   '<h2>' + escapeHtml(hito.categoria === 'memoriam' && hito.persona && hito.persona.nombre ? 'En memoria de' : (hito.titulo || '')) + '</h2>';
-        if (hito.fecha && hito.fecha !== String(hito.anio)) {
+        if (hito.categoria !== 'memoriam' && hito.fecha && hito.fecha !== String(hito.anio)) {
             html += '<div class="hist-detail-date">' + escapeHtml(hito.fecha) + '</div>';
         }
         html += '</header>';
@@ -261,7 +269,6 @@
             }
             html += '<div class="hist-persona-info">';
             if (p.nombre) html += '<h3>' + escapeHtml(p.nombre) + '</h3>';
-            if (p.anios)  html += '<p class="hist-persona-anios">' + escapeHtml(p.anios) + '</p>';
             if (p.rol || p.grupo) {
                 html += '<p class="hist-persona-rol">' + escapeHtml(p.rol || '');
                 if (p.grupo) html += '<span class="hist-persona-grupo">' + escapeHtml(p.grupo) + '</span>';
@@ -335,7 +342,7 @@
             $(this).addClass('is-active');
             applyCatFilter();
             var $first = $('.hist-item:not(.is-hidden)').first();
-            if ($first.length) selectHito($first.data('id'), { scroll: true });
+            if (isDesktop() && $first.length) selectHito($first.data('id'), { scroll: true });
         });
 
         // Sort toggle
@@ -352,7 +359,13 @@
             var anio = String($(this).val() || '');
             if (!anio) return;
             var $item = $('.hist-item[data-anio="' + anio + '"]').not('.is-hidden').first();
-            if ($item.length) selectHito($item.data('id'), { scroll: true });
+            if (!$item.length) return;
+            if (isDesktop()) {
+                selectHito($item.data('id'), { scroll: true });
+            } else {
+                var $group = $item.closest('.hist-year-group');
+                ($group.length ? $group[0] : $item[0]).scrollIntoView({ block: 'start', behavior: 'smooth' });
+            }
         });
 
         // Re-render en cambio de breakpoint (cierra/abre modal según corresponda)
@@ -412,7 +425,8 @@
         wireGlobalEvents();
         loadHitos(function (hitos) {
             state.hitos = hitos || [];
-            renderTimeline();
+            var enlace = /[?&]historia=([a-zA-Z0-9_-]+)(?:&|$)/.exec(window.location.search || '');
+            renderTimeline(enlace ? enlace[1] : null);
         });
     }
 

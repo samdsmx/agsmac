@@ -211,6 +211,28 @@
       "enlaces": []
     },
     {
+      "id": "memoriam-lucas-negro-salon-136",
+      "anio": 2014,
+      "fecha": "2014-08",
+      "categoria": "memoriam",
+      "titulo": "En memoria de Lucas Negro Salon",
+      "resumen": "Recordamos al presbítero Lucas Negro Salon, capellán del Grupo 136 «Santa Rosa de Lima».",
+      "descripcion": "<p>Impulsó el escultismo en la comunidad y acompañó la formación y el crecimiento del grupo. Conservamos con gratitud el recuerdo de su apoyo y la frase que nos dejó:</p><p>Cada vez mejor.</p>",
+      "persona": {
+        "nombre": "Lucas Negro Salon",
+        "anios": "1925–2014",
+        "rol": "Presbítero y capellán",
+        "grupo": "Grupo 136 «Santa Rosa de Lima»"
+      },
+      "imagenes": [
+        {
+          "src": "images/Obituario/Lucas_136_082014.png",
+          "alt": "Homenaje en memoria del presbítero Lucas Negro Salon, 1925–2014"
+        }
+      ],
+      "enlaces": []
+    },
+    {
       "id": "memorabilia-2014",
       "anio": 2014,
       "categoria": "memorabilia",
@@ -250,6 +272,27 @@
       ]
     },
     {
+      "id": "memoriam-jose-antonio-sagredo",
+      "anio": 2015,
+      "fecha": "2015-04",
+      "categoria": "memoriam",
+      "titulo": "En memoria de José Antonio Sagredo López del Castillo",
+      "resumen": "Promotor del gacelismo en México y Comisionado de Manuales y Publicaciones de AGSMAC.",
+      "descripcion": "<p>Promovió el gacelismo en México y, a través de Foresta Andi, contribuyó a dar continuidad a la ambientación de las gacelas en la Asociación. Compartió también ese conocimiento a través del curso «Tabita».</p><p>¡Por siempre, gracias!</p>",
+      "persona": {
+        "nombre": "José Antonio Sagredo López del Castillo",
+        "anios": "1961–2015",
+        "rol": "Comisionado de Manuales y Publicaciones de AGSMAC"
+      },
+      "imagenes": [
+        {
+          "src": "images/Obituario/Sagredo_Nac_042015.png",
+          "alt": "Homenaje en memoria de José Antonio Sagredo López del Castillo, 1961–2015"
+        }
+      ],
+      "enlaces": []
+    },
+    {
       "id": "memorabilia-2015",
       "anio": 2015,
       "categoria": "memorabilia",
@@ -271,7 +314,7 @@
       "id": "campamento-2016",
       "anio": 2016,
       "categoria": "evento",
-      "titulo": "Campamento NNacional de Tropas Scouts",
+      "titulo": "Campamento Nacional de Tropas Scouts",
       "resumen": "Encuentro nacional de tropas AGSMAC.",
       "descripcion": "<p>[Completar: sede, fecha exacta, número de participantes y temática del campamento.]</p>",
       "imagenes": [
@@ -314,6 +357,28 @@
         {
           "src": "images/historia/2017-cinta.jpg",
           "alt": "Cinta de registro 2017"
+        }
+      ],
+      "enlaces": []
+    },
+    {
+      "id": "memoriam-arturo-rivas-minero-3",
+      "anio": 2018,
+      "fecha": "2018-08",
+      "categoria": "memoriam",
+      "titulo": "En memoria de Arturo Rivas Minero",
+      "resumen": "Recordamos a Arturo Rivas Minero, Jefe de Manada de Lobatos del Grupo 3 de Veracruz.",
+      "descripcion": "<p>Acompañamos con cariño a su familia y a su manada, y conservamos su recuerdo como parte de nuestra historia scout.</p><p>Que nuestro gran clamor se eleve en uno solo: ¡Buena caza!</p>",
+      "persona": {
+        "nombre": "Arturo Rivas Minero",
+        "anios": "1951–2018",
+        "rol": "Jefe de Manada de Lobatos",
+        "grupo": "Grupo 3 · Veracruz"
+      },
+      "imagenes": [
+        {
+          "src": "images/Obituario/Arturo_3_082018.png",
+          "alt": "Homenaje en memoria de Arturo Rivas Minero, 1951–2018"
         }
       ],
       "enlaces": []
@@ -422,6 +487,27 @@
       "enlaces": []
     },
     {
+      "id": "memoriam-pascual-luciano-labastida-136",
+      "anio": 2022,
+      "fecha": "2022-08",
+      "categoria": "memoriam",
+      "titulo": "En memoria de Pascual Luciano Labastida Pimentel",
+      "resumen": "Rover, scouter y dirigente del Grupo 136; fundador y Comisionado de Programa de AGSMAC.",
+      "descripcion": "<p>Impulsó la formación de la Asociación y contribuyó a establecer sus bases. Trabajó en el grupo y en AGSMAC para que las actividades se desarrollaran con una correcta aplicación del programa scout.</p><p>Con cariño y respeto, siempre te recordaremos. ¡Siempre listos para servir!</p>",
+      "persona": {
+        "nombre": "Pascual Luciano Labastida Pimentel",
+        "rol": "Fundador, Comisionado de Programa y Jefe de Clan de Rovers",
+        "grupo": "Gpo 136 «Santa Rosa de Lima»"
+      },
+      "imagenes": [
+        {
+          "src": "images/Obituario/Luciano_136_082022.JPG",
+          "alt": "Homenaje en memoria de Pascual Luciano Labastida Pimentel, 1953–2022"
+        }
+      ],
+      "enlaces": []
+    },
+    {
       "id": "memorabilia-2022",
       "anio": 2022,
       "categoria": "memorabilia",
@@ -453,6 +539,27 @@
         {
           "src": "images/historia/2023-cinta.jpg",
           "alt": "Cinta de registro 2023"
+        }
+      ],
+      "enlaces": []
+    },
+    {
+      "id": "memoriam-federico-hipolito-labastida-136",
+      "anio": 2024,
+      "fecha": "2024-09",
+      "categoria": "memoriam",
+      "titulo": "En memoria de Federico Hipólito Labastida Pimentel",
+      "resumen": "Jefe del Grupo 136; fundador y Comisionado de Adiestramiento de AGSMAC.",
+      "descripcion": "<p>Dirigió cursos de inducción, adiestramiento integral y formación continua, impulsando la preparación de scouters y dirigentes de toda la Asociación.</p><p>Gracias, Polo, por el conocimiento compartido y por el legado que permanece en generaciones de scouts.</p>",
+      "persona": {
+        "nombre": "Federico Hipólito Labastida Pimentel",
+        "rol": "Fundador, Comisionado de Adiestramiento y Jefe de Grupo",
+        "grupo": "Gpo 136 «Santa Rosa de Lima»"
+      },
+      "imagenes": [
+        {
+          "src": "images/Obituario/Polo_136_092024.JPG",
+          "alt": "Homenaje en memoria de Federico Hipólito Labastida Pimentel, «Polo», 1955–2024"
         }
       ],
       "enlaces": []
@@ -509,16 +616,38 @@
       "enlaces": []
     },
     {
+      "id": "memoriam-lidia-pena-cruz-133",
+      "anio": 2026,
+      "fecha": "2026-03",
+      "categoria": "memoriam",
+      "titulo": "En memoria de Lidia Peña Cruz",
+      "resumen": "Jefa de la Colonia de Castores del Grupo 133 y fundadora de AGSMAC.",
+      "descripcion": "<p>Honramos su memoria y acompañamos con cariño a su familia y a quienes compartieron con ella el camino scout.</p><p>Gracias por sembrar sonrisas, valores y recuerdos inolvidables en múltiples generaciones de niñas y niños.</p>",
+      "persona": {
+        "nombre": "Lidia Peña Cruz",
+        "rol": "Miembro fundador y Jefa de Colonia de Castores",
+        "grupo": "Gpo 133 «Mario Rivera Infante»"
+      },
+      "imagenes": [
+        {
+          "src": "images/Obituario/Lidia_133_0326.JPG",
+          "alt": "Homenaje en memoria de Lidia Peña Cruz, 1953–2026"
+        }
+      ],
+      "enlaces": []
+    },
+    {
       "id": "memoriam-lizbeth-133",
       "anio": 2026,
+      "fecha": "2026-11",
       "categoria": "memoriam",
       "titulo": "En memoria de Lizbeth Ortega Aldana",
       "resumen": "Nos unimos en oración con la familia Ortega Aldana y el Grupo 133.",
-      "descripcion": "<p>Recordamos con cariño y acompañamos en oración a la familia Ortega Aldana y al Grupo 133 ante la partida de la jefa Liz al campo del reposo y de la dicha.</p><p>Vivió el escultismo como gacela, muchacha de tropa y precursora. Más adelante, siguió compartiendo ese camino como Jefa de Tropa de Muchachas Scouts.</p><p>Gracias, Lizbeth, por todo lo compartido. Dejaste este mundo mejor de como lo encontraste.</p>",
+      "descripcion": "<p>Acompañamos en oración a la familia Ortega Aldana y al Grupo 133 ante la partida de la jefa Liz al campo del reposo y de la dicha.</p><p>Vivió el escultismo como gacela, muchacha de tropa y precursora. Gracias, Lizbeth: dejaste este mundo mejor de como lo encontraste.</p>",
       "persona": {
         "nombre": "Lizbeth Ortega Aldana",
         "rol": "Jefa de Tropa de Muchachas Scouts",
-        "grupo": "Grupo 133 «Mario Rivera Infante»"
+        "grupo": "Gpo 133"
       },
       "portada": {
         "desde": "2026-12-02",
@@ -526,7 +655,7 @@
       },
       "imagenes": [
         {
-          "src": "images/Obituario/Liz133_231126.jpeg",
+          "src": "images/Obituario/Liz_133_1126.jpeg",
           "alt": "Homenaje en memoria de Lizbeth Ortega Aldana, del Grupo 133 «Mario Rivera Infante»"
         }
       ],

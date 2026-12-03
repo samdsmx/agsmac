@@ -126,7 +126,8 @@ function afterAfterInclude(){
 
 $(document).ready( function () {
 	// Primero obtendremos la pagina.
-	var pagina = localStorage.getItem("page");
+	var esHistoria = /[?&]historia=[a-zA-Z0-9_-]+(?:&|$)/.test(window.location.search || '');
+	var pagina = esHistoria ? "historia.html" : localStorage.getItem("page");
 	if (!pagina) {
 		// Fallback: si entran a detail1.html directo sin haber pasado por
 		// la home, mandamos al primer slot.

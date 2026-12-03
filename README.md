@@ -424,6 +424,8 @@ Para extender el vocabulario edita `SECTION_RULES` en `galeriaPublica/scripts/pa
 
 La página **Nuestra Historia** (fragmento `includes/historia.html`, renderizado por `assets/js/historia-timeline.js`) muestra una línea del tiempo *master-detail* con los hitos de AGSMAC. Los datos viven en `includes/data/historia.json`, pero **ese archivo es generado: no se edita a mano.**
 
+En pantallas de hasta 980 px se muestra inicialmente solo el menú de hitos: filtrar u ordenar no abre detalles, y el selector de año desplaza la página al año elegido. El detalle se abre en un modal al seleccionar un hito o al entrar mediante su enlace directo. En escritorio se selecciona automáticamente el primer hito visible.
+
 ### Cómo funciona (fuente de verdad vs. salida)
 
 - **Fuente de verdad:** `scripts/generar-historia-json.js`.
@@ -467,11 +469,13 @@ node scripts/generar-historia-json.js
 
 Para un hito *in memoriam* se añade además un objeto `persona` (`nombre`, `anios`, `rol`, `grupo`, `foto`, `bioUrl`). El campo opcional `grupo` se muestra en una línea aparte debajo de `rol`; ambos son texto, no HTML.
 
+El orden cronológico se toma de `anio` y `fecha`, no del nombre de la imagen. Si solo se conocen año y mes, usa `fecha: '2026-03'` sin inventar un día. El selector de orden también se aplica a las fechas dentro de un mismo año. Al renombrar una imagen, actualiza su ruta en el generador y vuelve a generar el JSON.
+
 Si no hay `persona.foto`, la primera imagen del homenaje se muestra en pequeño dentro de la ficha de la persona, completa y ampliable al hacer clic, sin repetirla en la galería. La descripción aparece en esa misma ficha debajo del cargo; en móvil, la imagen se coloca arriba del texto. Las imágenes adicionales permanecen en la galería.
 
 ### Homenaje temporal en la portada
 
-Un hito de categoría `memoriam` puede incluir `portada` para mostrar una tarjeta **En memoria de** de una columna, con el nombre debajo. Se agrega al final del mosaico y el flujo `dense` aprovecha los huecos disponibles sin mover las tarjetas anteriores: en pantallas de seis columnas ocupa parte del espacio debajo de cumpleaños. En otros anchos se adapta al mosaico. No agrega un bloque fuera del mosaico ni abre un popup automáticamente. Usa la primera imagen de `imagenes`, sin recortes; al seleccionar la tarjeta se abre el original en otra pestaña.
+Un hito de categoría `memoriam` puede incluir `portada` para mostrar una tarjeta **En memoria de** de una columna, con el nombre debajo. Se agrega al final del mosaico y el flujo `dense` aprovecha los huecos disponibles sin mover las tarjetas anteriores: en pantallas de seis columnas ocupa parte del espacio debajo de cumpleaños. En otros anchos se adapta al mosaico. No agrega un bloque fuera del mosaico ni abre un popup automáticamente. Usa la primera imagen de `imagenes` como fondo con `cover`: llena la tarjeta y puede recortarse. Al seleccionarla, abre el homenaje correspondiente de Nuestra Historia en la misma pestaña mediante `detail1.html?historia=<id>`, también al entrar directamente al enlace. En Historia, la imagen permanece completa y ampliable.
 
 ```json
 "portada": {

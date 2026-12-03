@@ -26,9 +26,10 @@
             if (hito.categoria !== 'memoriam' || !hito.portada) return false;
             var periodo = hito.portada;
             var imagen = hito.imagenes && hito.imagenes[0];
-            if (!validDate(periodo.desde) || !validDate(periodo.hasta) || periodo.desde >= periodo.hasta ||
+            if (typeof hito.id !== 'string' || !/^[a-zA-Z0-9_-]+$/.test(hito.id) ||
+                !validDate(periodo.desde) || !validDate(periodo.hasta) || periodo.desde >= periodo.hasta ||
                 !imagen || !/^images\/[a-zA-Z0-9_./-]+\.(jpe?g|png|webp)$/i.test(imagen.src)) {
-                console.error('Homenaje con periodo de portada o imagen no válidos:', hito.id);
+                console.error('Homenaje con identificador, periodo de portada o imagen no válidos:', hito.id);
                 return false;
             }
             return true;
@@ -40,9 +41,9 @@
             homenajes.forEach(function (hito) {
                 if (today < hito.portada.desde || today >= hito.portada.hasta) return;
                 var imagen = hito.imagenes[0];
-                var $card = $('<a class="metro-tile metro-image metro-dark memorial-tile" target="_blank" rel="noopener"></a>')
-                    .attr('href', imagen.src)
-                    .attr('aria-label', 'Ampliar homenaje: ' + hito.titulo + ' (abre en otra pestaña)')
+                var $card = $('<a class="metro-tile metro-image metro-dark memorial-tile"></a>')
+                    .attr('href', 'detail1.html?historia=' + encodeURIComponent(hito.id))
+                    .attr('aria-label', 'Ver en Nuestra Historia: ' + hito.titulo)
                     .attr('title', hito.resumen)
                     .css('background-image', 'url("' + imagen.src + '")');
                 var $text = $('<div class="metro-text"></div>').appendTo($card);
