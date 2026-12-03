@@ -16,7 +16,7 @@
     'use strict';
 
     var CONFIG_URL  = 'includes/data/historia.json';
-    var CACHE_KEY   = 'agsmac:historia:v9';
+    var CACHE_KEY   = 'agsmac:historia:v15';
     var CACHE_TTL_MS = 10 * 60 * 1000;
     var MOBILE_BREAKPOINT = 980;
 
@@ -98,10 +98,11 @@
             g.items.forEach(function (h, idx) {
                 var cat = CATEGORIAS[h.categoria] || CATEGORIAS.evento;
                 var id = h.id || ('hito-' + g.anio + '-' + idx);
+                var titulo = h.categoria === 'memoriam' && h.persona && h.persona.nombre ? h.persona.nombre : (h.titulo || '');
                 html += '<li class="hist-item' + (h.destacado ? ' hist-destacado' : '') + '" data-cat="' + escapeHtml(h.categoria || 'evento') + '" data-id="' + escapeHtml(id) + '" data-anio="' + escapeHtml(h.anio || '') + '">';
                 
-                html +=   '<article class="hist-card" tabindex="0" role="button" aria-label="Ver detalles de ' + escapeHtml(h.titulo || '') + '">';
-                html +=     '<h3 class="hist-card-title">' + escapeHtml(h.titulo || '') + '</h3>';
+                html +=   '<article class="hist-card" tabindex="0" role="button" aria-label="Ver detalles de ' + escapeHtml(titulo) + '">';
+                html +=     '<h3 class="hist-card-title">' + escapeHtml(titulo) + '</h3>';
                 html +=   '<span class="hist-cat-badge" style="color:' + cat.color + '; border-color:' + cat.color + ';"><i class="fa ' + cat.icon + '"></i> ' + escapeHtml(cat.label) + '</span>';
                 html +=   '</article>';
                 html += '</li>';
@@ -220,17 +221,22 @@
         var html = '';
         html += '<header class="hist-detail-header" style="border-top-color:' + cat.color + ';">';
         html +=   '<div class="hist-detail-year">' + escapeHtml(hito.anio || '') + '</div>';
-        html +=   '<h2>' + escapeHtml(hito.titulo || '') + '</h2>';
+        html +=   '<h2>' + escapeHtml(hito.categoria === 'memoriam' && hito.persona && hito.persona.nombre ? 'En memoria de' : (hito.titulo || '')) + '</h2>';
         if (hito.fecha && hito.fecha !== String(hito.anio)) {
             html += '<div class="hist-detail-date">' + escapeHtml(hito.fecha) + '</div>';
         }
         html += '</header>';
         html += '<div class="hist-detail-body">';
 
+        // Descripción del JSON controlado por el mantenedor; admite HTML.
+        var descripcion = hito.descripcion ? '<div class="hist-desc">' + hito.descripcion + '</div>' : '';
+        var imgs = (hito.imagenes || []).filter(function (im) { return safeUrl(im.src); });
+        var homenaje = hito.categoria === 'memoriam' && hito.persona && !safeUrl(hito.persona.foto) ? imgs[0] : null;
+        if (homenaje) imgs = imgs.slice(1);
+
         if (hito.imagenes && hito.imagenes.length) {
-            var imgs = hito.imagenes.filter(function (im) { return safeUrl(im.src); });
             if (imgs.length) {
-                html += '<div class="hist-gallery">';
+                html += '<div class="hist-gallery' + (hito.categoria === 'memoriam' ? ' hist-gallery-memoriam' : '') + '">';
                 imgs.forEach(function (img) {
                     var src = safeUrl(img.src);
                     html += '<figure class="hist-photo">';
@@ -245,7 +251,10 @@
         if (hito.persona) {
             var p = hito.persona;
             html += '<div class="hist-persona">';
-            if (safeUrl(p.foto)) {
+            if (homenaje) {
+                html += '<a class="hist-persona-foto hist-persona-homenaje" href="' + escapeHtml(safeUrl(homenaje.src)) + '" target="_blank" rel="noopener" aria-label="Ampliar homenaje (abre en otra pestaña)">';
+                html += '<img src="' + escapeHtml(safeUrl(homenaje.src)) + '" alt="' + escapeHtml(homenaje.alt || hito.titulo || '') + '" loading="lazy" /></a>';
+            } else if (safeUrl(p.foto)) {
                 html += '<div class="hist-persona-foto" style="background-image:url(\'' + escapeHtml(safeUrl(p.foto)) + '\');" role="img" aria-label="' + escapeHtml(p.nombre || '') + '"></div>';
             } else {
                 html += '<div class="hist-persona-foto"><i class="fa fa-user"></i></div>';
@@ -253,17 +262,19 @@
             html += '<div class="hist-persona-info">';
             if (p.nombre) html += '<h3>' + escapeHtml(p.nombre) + '</h3>';
             if (p.anios)  html += '<p class="hist-persona-anios">' + escapeHtml(p.anios) + '</p>';
-            if (p.rol)    html += '<p class="hist-persona-rol">' + escapeHtml(p.rol) + '</p>';
+            if (p.rol || p.grupo) {
+                html += '<p class="hist-persona-rol">' + escapeHtml(p.rol || '');
+                if (p.grupo) html += '<span class="hist-persona-grupo">' + escapeHtml(p.grupo) + '</span>';
+                html += '</p>';
+            }
+            html += descripcion;
             if (safeUrl(p.bioUrl)) {
                 html += '<a class="button hist-btn" href="' + escapeHtml(safeUrl(p.bioUrl)) + '" target="_blank" rel="noopener">Biografía completa <i class="fa fa-external-link"></i></a>';
             }
             html += '</div></div>';
         }
 
-        if (hito.descripcion) {
-            // descripción viene del JSON controlado por el mantenedor — HTML permitido
-            html += '<div class="hist-desc">' + hito.descripcion + '</div>';
-        }
+        if (!hito.persona) html += descripcion;
 
         var enlacesValidos = (hito.enlaces || []).filter(function (l) { return safeUrl(l.url); });
         if (enlacesValidos.length) {
@@ -289,8 +300,8 @@
         $('.hist-modal-backdrop').remove();
         var $backdrop = $('<div class="hist-modal-backdrop" role="dialog" aria-modal="true"></div>');
         var $modal = $('<div class="hist-modal"></div>').appendTo($backdrop);
-        $('<button class="hist-modal-close" aria-label="Cerrar"><i class="fa fa-times"></i></button>').appendTo($modal);
         renderDetail(hito, $modal[0]);
+        $('<button class="hist-modal-close" aria-label="Cerrar"><i class="fa fa-times"></i></button>').appendTo($modal);
         $backdrop.appendTo('body');
         $('body').addClass('hist-modal-open');
 

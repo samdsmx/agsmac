@@ -2567,6 +2567,20 @@ table.alt tbody tr td {
 	text-shadow: 0 1px 4px rgba(0,0,0,0.8);
 }
 
+/* Homenajes temporales: una tarjeta más del mosaico, sin recortar la imagen. */
+.metro-tile.memorial-tile {
+	background-size: contain;
+	background-repeat: no-repeat;
+}
+.metro-tile.memorial-tile .metro-text {
+	position: absolute;
+	right: 0;
+	bottom: 0;
+	left: 0;
+	padding: 8px 12px;
+	background: rgba(0,0,0,0.7);
+}
+
 /* === Cuadro de Honor tile: texto centrado === */
 .metro-tile.cuadro-honor-tile {
 	justify-content: center;

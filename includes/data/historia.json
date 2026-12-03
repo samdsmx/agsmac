@@ -458,29 +458,6 @@
       "enlaces": []
     },
     {
-      "id": "memoriam-ejemplo",
-      "anio": 2024,
-      "categoria": "memoriam",
-      "titulo": "En memoria de [Nombre]",
-      "resumen": "Reconocimiento a quienes dedicaron su vida al movimiento scout en AGSMAC.",
-      "descripcion": "<p>[Completar: semblanza, contribución a la Asociación, etapas de servicio y un mensaje de la familia scout.]</p>",
-      "persona": {
-        "nombre": "[Nombre completo]",
-        "anios": "[1950 – 2024]",
-        "rol": "[Rol en AGSMAC, p. ej. Fundador / Comisionado Nacional]",
-        "foto": "",
-        "bioUrl": ""
-      },
-      "imagenes": [],
-      "enlaces": [
-        {
-          "tipo": "externo",
-          "label": "Biografía completa",
-          "url": ""
-        }
-      ]
-    },
-    {
       "id": "memorabilia-2024",
       "anio": 2024,
       "categoria": "memorabilia",
@@ -527,6 +504,30 @@
         {
           "src": "images/historia/2025-cinta.png",
           "alt": "Cinta de registro 2025"
+        }
+      ],
+      "enlaces": []
+    },
+    {
+      "id": "memoriam-lizbeth-133",
+      "anio": 2026,
+      "categoria": "memoriam",
+      "titulo": "En memoria de Lizbeth Ortega Aldana",
+      "resumen": "Nos unimos en oración con la familia Ortega Aldana y el Grupo 133.",
+      "descripcion": "<p>Recordamos con cariño y acompañamos en oración a la familia Ortega Aldana y al Grupo 133 ante la partida de la jefa Liz al campo del reposo y de la dicha.</p><p>Vivió el escultismo como gacela, muchacha de tropa y precursora. Más adelante, siguió compartiendo ese camino como Jefa de Tropa de Muchachas Scouts.</p><p>Gracias, Lizbeth, por todo lo compartido. Dejaste este mundo mejor de como lo encontraste.</p>",
+      "persona": {
+        "nombre": "Lizbeth Ortega Aldana",
+        "rol": "Jefa de Tropa de Muchachas Scouts",
+        "grupo": "Grupo 133 «Mario Rivera Infante»"
+      },
+      "portada": {
+        "desde": "2026-12-02",
+        "hasta": "2027-01-01"
+      },
+      "imagenes": [
+        {
+          "src": "images/Obituario/Liz133_231126.jpeg",
+          "alt": "Homenaje en memoria de Lizbeth Ortega Aldana, del Grupo 133 «Mario Rivera Infante»"
         }
       ],
       "enlaces": []

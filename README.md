@@ -465,7 +465,28 @@ node scripts/generar-historia-json.js
 }
 ```
 
-Para un hito *in memoriam* se añade además un objeto `persona` (`nombre`, `anios`, `rol`, `foto`, `bioUrl`).
+Para un hito *in memoriam* se añade además un objeto `persona` (`nombre`, `anios`, `rol`, `grupo`, `foto`, `bioUrl`). El campo opcional `grupo` se muestra en una línea aparte debajo de `rol`; ambos son texto, no HTML.
+
+Si no hay `persona.foto`, la primera imagen del homenaje se muestra en pequeño dentro de la ficha de la persona, completa y ampliable al hacer clic, sin repetirla en la galería. La descripción aparece en esa misma ficha debajo del cargo; en móvil, la imagen se coloca arriba del texto. Las imágenes adicionales permanecen en la galería.
+
+### Homenaje temporal en la portada
+
+Un hito de categoría `memoriam` puede incluir `portada` para mostrar una tarjeta **En memoria de** de una columna, con el nombre debajo. Se agrega al final del mosaico y el flujo `dense` aprovecha los huecos disponibles sin mover las tarjetas anteriores: en pantallas de seis columnas ocupa parte del espacio debajo de cumpleaños. En otros anchos se adapta al mosaico. No agrega un bloque fuera del mosaico ni abre un popup automáticamente. Usa la primera imagen de `imagenes`, sin recortes; al seleccionar la tarjeta se abre el original en otra pestaña.
+
+```json
+"portada": {
+    "desde": "2026-12-02",
+    "hasta": "2027-01-01"
+}
+```
+
+- Las fechas usan `AAAA-MM-DD` y el calendario local del visitante: `desde` se incluye y `hasta` se excluye. Este ejemplo muestra el homenaje durante 30 días, del 2 al 31 de diciembre.
+- El periodo se cuenta desde la publicación del homenaje, no desde el fallecimiento. `anio` puede indicar el año del homenaje; no deduzcas fechas de fallecimiento del nombre de una imagen.
+- Agrega la imagen en `images/Obituario/`, el hito en `manualHitos` y ejecuta `node scripts\generar-historia-json.js`. No edites el JSON generado.
+- Al terminar el periodo, el recuadro se oculta automáticamente, incluso si la pestaña permanece abierta. El homenaje y su imagen **permanecen en Nuestra Historia → In Memoriam**. Sin `portada`, solo aparece en Historia.
+- Puede haber varios homenajes vigentes. No se requieren cambios al HTML para agregar otro.
+
+La lógica vive en `assets/js/memorial.js` y los estilos de `.memorial-tile` en la sección **METRO TILES** de `assets/css/main.css`.
 
 ### Categorías válidas
 

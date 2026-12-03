@@ -52,13 +52,6 @@
       "secciones": ["TMS", "TS"]
     },
     {
-      "titulo": "Campamento de Clanes",
-      "mes": 10,
-      "icono": "fa-tree",
-      "descripcion": "Campamento de Clan de Precursoras y Clan de Rovers.",
-      "secciones": ["CP", "CR"]
-    },
-    {
       "titulo": "TTT-1",
       "mes": 12,
       "icono": "fa-flag",

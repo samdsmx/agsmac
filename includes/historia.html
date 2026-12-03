@@ -286,7 +286,7 @@
         color: #888;
         letter-spacing: 0.05em;
     }
-    .hist-detail-body { padding: 1.4em 1.8em 2em; }
+    .hist-detail-body { padding: 0 0.1em 2em; }
 
     /* ======= Galería unificada — estilo tablón de corcho con polaroids ======= */
     .hist-gallery {
@@ -366,6 +366,16 @@
     /* Cuando solo hay una foto en la galería, permitir un poco más */
     .hist-gallery .hist-photo:only-child img { max-height: 380px; }
 
+    /* Los homenajes se presentan completos, sin el marco de memorabilia. */
+    .hist-gallery.hist-gallery-memoriam { background: none; box-shadow: none; padding: 0; }
+    .hist-gallery-memoriam::before, .hist-gallery-memoriam .hist-photo::before { display: none; }
+    .hist-gallery-memoriam .hist-photo {
+        max-width: 100%; padding: 0; box-shadow: none; background: none;
+        transform: none !important;
+    }
+    .hist-gallery-memoriam .hist-photo:hover { box-shadow: none; }
+    .hist-gallery-memoriam .hist-photo:only-child img { max-height: 240px; }
+
     /* Caption manuscrita */
     .hist-photo figcaption {
         font-family: Georgia, 'Times New Roman', serif;
@@ -412,10 +422,9 @@
         gap: 1.2em;
         align-items: flex-start;
         background: #fbf8f3;
-        padding: 1.1em;
+        padding-left: 1em;
         border-radius: 8px;
         margin: 0 0 1.4em;
-        border-left: 4px solid #7d3c98;
     }
     .hist-persona-foto {
         flex: 0 0 110px;
@@ -428,13 +437,32 @@
         color: #aaa;
         font-size: 2.4em;
     }
+    .hist-persona-foto.hist-persona-homenaje {
+        flex: 0 0 320px;
+        height: auto;
+        border-radius: 4px;
+        background: none;
+        display: block;
+        cursor: zoom-in;
+    }
+    .hist-persona-homenaje img { display: block; width: 100%; height: auto; border-radius: inherit; }
+    .hist-persona-info { flex: 1; min-width: 0; }
+    .hist-persona .hist-desc p:last-child { margin-bottom: 0; }
+    @media (max-width: 480px) {
+        .hist-persona { flex-direction: column; }
+        .hist-persona-foto { flex-basis: auto; width: 110px; }
+        .hist-persona-foto.hist-persona-homenaje { flex-basis: auto; width: 160px; max-width: 100%; }
+        .hist-persona-info { width: 100%; }
+    }
     .hist-persona-info h3 { margin: 0 0 0.2em; color: #1a1a1a; font-size: 1.15em; }
     .hist-persona-anios { margin: 0 0 0.2em; color: #7d3c98; font-weight: 600; font-size: 0.92em; }
     .hist-persona-rol { margin: 0 0 0.8em; color: #555; font-style: italic; font-size: 0.92em; }
+    .hist-persona-grupo { display: block; }
     .hist-btn.button { background: #7d3c98; border-color: #7d3c98; color: #fff; }
     .hist-btn.button:hover { background: #5e2b75; border-color: #5e2b75; }
 
     .hist-desc { color: #2b2b2b; line-height: 1.7; }
+    .hist-desc strong, .hist-desc b { color: inherit; font-weight: 600; }
     .hist-desc p { margin: 0 0 1em; }
 
     .hist-links { margin-top: 1.5em; padding-top: 1.2em; border-top: 1px solid #ececec; }
@@ -500,7 +528,7 @@
     @media (max-width: 736px) {
         .hist-controls { padding: 0.55em 0.7em; }
         .hist-modal-header { padding: 1.4em 1.2em 0.8em; }
-        .hist-modal .hist-detail-body { padding: 1.2em 1.2em 1.6em; }
+        .hist-modal .hist-detail-body { padding: 0 1.2em 1.6em; }
     }
 </style>
 
